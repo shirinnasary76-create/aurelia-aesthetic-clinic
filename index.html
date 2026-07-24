@@ -1,0 +1,3016 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AURELIA — Dermatology & Aesthetics</title>
+
+<meta name="description" content="AURELIA Dermatology & Aesthetics — Premium skin, beauty and aesthetic care.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   AURELIA DERMATOLOGY & AESTHETICS
+   SINGLE FILE WEBSITE
+========================================================= */
+
+:root{
+    --green:#123f35;
+    --green-dark:#082b25;
+    --green-light:#dfeee8;
+    --mint:#eef7f3;
+    --white:#ffffff;
+    --cream:#f8faf8;
+    --gold:#c5a46d;
+    --text:#18352f;
+    --muted:#71807b;
+    --shadow:0 25px 70px rgba(10,50,40,.13);
+    --radius:28px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    color:var(--text);
+    background:var(--white);
+    overflow-x:hidden;
+}
+
+body.rtl{
+    font-family:"Vazirmatn","DM Sans",sans-serif;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button,
+input,
+textarea,
+select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+.container{
+    width:min(1180px,92%);
+    margin:auto;
+}
+
+/* =========================================================
+   PRELOADER
+========================================================= */
+
+.preloader{
+    position:fixed;
+    inset:0;
+    background:var(--green-dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    transition:.7s ease;
+}
+
+.preloader.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.loader{
+    text-align:center;
+    color:white;
+}
+
+.loader-logo{
+    font-family:"Playfair Display",serif;
+    font-size:34px;
+    letter-spacing:5px;
+}
+
+.loader-line{
+    width:80px;
+    height:2px;
+    background:var(--gold);
+    margin:20px auto 0;
+    animation:loader 1.5s infinite ease-in-out;
+}
+
+@keyframes loader{
+    0%{transform:scaleX(.2)}
+    50%{transform:scaleX(1)}
+    100%{transform:scaleX(.2)}
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(1180px,94%);
+    height:76px;
+    padding:0 25px;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+    border:1px solid rgba(255,255,255,.7);
+    border-radius:50px;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 12px 40px rgba(15,55,45,.08);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-mark{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:var(--green);
+    color:white;
+    display:grid;
+    place-items:center;
+    font-size:18px;
+}
+
+.logo-text{
+    font-family:"Playfair Display",serif;
+    font-size:23px;
+    letter-spacing:3px;
+    font-weight:600;
+}
+
+.nav{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav a{
+    font-size:13px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav a:hover{
+    color:#5a9c86;
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.lang-switcher{
+    position:relative;
+}
+
+.lang-btn{
+    border:0;
+    background:var(--green);
+    color:white;
+    border-radius:30px;
+    padding:10px 16px;
+    font-size:12px;
+}
+
+.lang-menu{
+    position:absolute;
+    top:48px;
+    right:0;
+    background:white;
+    border-radius:15px;
+    box-shadow:var(--shadow);
+    padding:7px;
+    display:none;
+    min-width:130px;
+}
+
+.lang-menu.active{
+    display:block;
+}
+
+.lang-menu button{
+    width:100%;
+    background:none;
+    border:0;
+    padding:10px;
+    border-radius:10px;
+    text-align:left;
+}
+
+.lang-menu button:hover{
+    background:var(--mint);
+}
+
+.mobile-menu{
+    display:none;
+    border:0;
+    background:var(--green);
+    color:white;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 80% 20%,rgba(126,188,164,.28),transparent 28%),
+        linear-gradient(135deg,#f5faf7 0%,#e5f1eb 45%,#cfe4da 100%);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    padding:150px 0 80px;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:60px;
+}
+
+.hero-content{
+    position:relative;
+    z-index:3;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:#518272;
+    font-weight:700;
+    margin-bottom:22px;
+}
+
+.eyebrow span{
+    width:35px;
+    height:1px;
+    background:var(--gold);
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(48px,6vw,86px);
+    line-height:1.03;
+    font-weight:500;
+    color:var(--green-dark);
+    margin-bottom:25px;
+}
+
+.hero h1 em{
+    color:#5e9c86;
+    font-style:italic;
+}
+
+.hero-description{
+    max-width:520px;
+    color:#63756f;
+    line-height:1.9;
+    font-size:16px;
+    margin-bottom:35px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    min-height:52px;
+    padding:0 27px;
+    border-radius:40px;
+    border:1px solid var(--green);
+    transition:.35s;
+    font-size:13px;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:var(--green);
+    color:white;
+}
+
+.btn-primary:hover{
+    background:var(--green-dark);
+    transform:translateY(-3px);
+    box-shadow:0 15px 30px rgba(18,63,53,.2);
+}
+
+.btn-outline{
+    color:var(--green);
+    background:rgba(255,255,255,.5);
+}
+
+.btn-outline:hover{
+    background:white;
+    transform:translateY(-3px);
+}
+
+/* 3D VISUAL */
+
+.hero-visual{
+    height:650px;
+    position:relative;
+    perspective:1200px;
+}
+
+.hero-image{
+    position:absolute;
+    width:430px;
+    height:560px;
+    right:30px;
+    top:30px;
+    object-fit:cover;
+    border-radius:220px 220px 35px 35px;
+    box-shadow:
+        30px 35px 80px rgba(12,65,52,.25),
+        inset 0 0 60px rgba(255,255,255,.2);
+    transform:rotateY(-8deg) rotateZ(2deg);
+    filter:saturate(.85);
+    z-index:3;
+}
+
+.hero-orb{
+    position:absolute;
+    width:240px;
+    height:240px;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at 30% 25%,rgba(255,255,255,.95),rgba(131,192,167,.5) 30%,rgba(24,82,68,.9) 80%);
+    right:-10px;
+    top:-20px;
+    filter:blur(.2px);
+    box-shadow:
+        inset -25px -30px 60px rgba(0,0,0,.2),
+        20px 30px 60px rgba(16,70,55,.25);
+    animation:float 6s ease-in-out infinite;
+    z-index:2;
+}
+
+.hero-orb:after{
+    content:"";
+    position:absolute;
+    inset:20px;
+    border:1px solid rgba(255,255,255,.45);
+    border-radius:50%;
+}
+
+.hero-ring{
+    position:absolute;
+    width:430px;
+    height:430px;
+    border:1px solid rgba(56,125,105,.28);
+    border-radius:50%;
+    right:-80px;
+    bottom:20px;
+    transform:rotateX(65deg) rotateZ(20deg);
+}
+
+.hero-ring:before,
+.hero-ring:after{
+    content:"";
+    position:absolute;
+    border:1px solid rgba(56,125,105,.15);
+    border-radius:50%;
+}
+
+.hero-ring:before{
+    inset:30px;
+}
+
+.hero-ring:after{
+    inset:70px;
+}
+
+.hero-card{
+    position:absolute;
+    z-index:5;
+    bottom:70px;
+    left:0;
+    width:220px;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(15px);
+    box-shadow:var(--shadow);
+}
+
+.hero-card-number{
+    font-family:"Playfair Display",serif;
+    font-size:38px;
+    color:var(--green);
+}
+
+.hero-card small{
+    color:var(--muted);
+    font-size:11px;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0) rotate(0)}
+    50%{transform:translateY(-18px) rotate(8deg)}
+}
+
+/* =========================================================
+   TRUST BAR
+========================================================= */
+
+.trust{
+    background:var(--green);
+    color:white;
+    padding:24px 0;
+}
+
+.trust-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.trust-item{
+    text-align:center;
+    padding:10px;
+    border-right:1px solid rgba(255,255,255,.15);
+}
+
+.trust-item:last-child{
+    border:0;
+}
+
+.trust strong{
+    display:block;
+    font-family:"Playfair Display",serif;
+    font-size:30px;
+}
+
+.trust span{
+    font-size:11px;
+    opacity:.7;
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section{
+    padding:120px 0;
+}
+
+.section-head{
+    max-width:680px;
+    margin-bottom:60px;
+}
+
+.section-head.center{
+    text-align:center;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.section-label{
+    color:#629887;
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-weight:700;
+    margin-bottom:16px;
+}
+
+.section-title{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(40px,5vw,64px);
+    line-height:1.1;
+    color:var(--green-dark);
+    font-weight:500;
+}
+
+.section-text{
+    color:var(--muted);
+    line-height:1.9;
+    margin-top:20px;
+}
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.intro{
+    background:var(--cream);
+}
+
+.intro-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:90px;
+    align-items:center;
+}
+
+.intro-images{
+    position:relative;
+    min-height:580px;
+}
+
+.intro-img-main{
+    width:75%;
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+}
+
+.intro-img-small{
+    position:absolute;
+    right:0;
+    bottom:0;
+    width:45%;
+    height:270px;
+    object-fit:cover;
+    border:12px solid var(--cream);
+    border-radius:25px;
+}
+
+.floating-seal{
+    position:absolute;
+    left:-35px;
+    top:50px;
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:var(--green);
+    color:white;
+    display:grid;
+    place-items:center;
+    text-align:center;
+    font-size:10px;
+    letter-spacing:1px;
+    padding:20px;
+    transform:rotate(-12deg);
+    box-shadow:var(--shadow);
+}
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.services{
+    background:white;
+}
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.service-card{
+    padding:35px;
+    border:1px solid #e5ebe8;
+    border-radius:25px;
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+    background:white;
+}
+
+.service-card:hover{
+    transform:translateY(-10px);
+    box-shadow:var(--shadow);
+    border-color:transparent;
+}
+
+.service-icon{
+    width:60px;
+    height:60px;
+    display:grid;
+    place-items:center;
+    border-radius:20px;
+    background:var(--mint);
+    color:var(--green);
+    font-size:25px;
+    margin-bottom:28px;
+}
+
+.service-card h3{
+    font-family:"Playfair Display",serif;
+    font-size:27px;
+    margin-bottom:13px;
+}
+
+.service-card p{
+    color:var(--muted);
+    line-height:1.8;
+    font-size:14px;
+}
+
+.service-number{
+    position:absolute;
+    right:25px;
+    top:22px;
+    font-size:12px;
+    color:#a9bbb5;
+}
+
+/* =========================================================
+   DOCTOR
+========================================================= */
+
+.doctor{
+    background:var(--mint);
+}
+
+.doctor-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+.doctor-image-wrap{
+    position:relative;
+}
+
+.doctor-image{
+    height:620px;
+    object-fit:cover;
+    border-radius:30px;
+}
+
+.doctor-badge{
+    position:absolute;
+    bottom:30px;
+    right:-25px;
+    background:white;
+    padding:25px;
+    width:220px;
+    border-radius:22px;
+    box-shadow:var(--shadow);
+}
+
+.doctor-badge strong{
+    display:block;
+    font-family:"Playfair Display",serif;
+    font-size:25px;
+}
+
+.doctor-badge span{
+    font-size:12px;
+    color:var(--muted);
+}
+
+.doctor-info h2{
+    font-family:"Playfair Display",serif;
+    font-size:56px;
+    line-height:1.1;
+    font-weight:500;
+    margin-bottom:20px;
+}
+
+.doctor-info p{
+    color:var(--muted);
+    line-height:1.9;
+}
+
+.credentials{
+    margin:35px 0;
+    display:grid;
+    gap:15px;
+}
+
+.credential{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.credential-icon{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:white;
+    display:grid;
+    place-items:center;
+    color:var(--green);
+}
+
+/* =========================================================
+   PORTFOLIO
+========================================================= */
+
+.portfolio{
+    background:var(--green-dark);
+    color:white;
+}
+
+.portfolio .section-title{
+    color:white;
+}
+
+.portfolio .section-label{
+    color:#9ac8b5;
+}
+
+.portfolio .section-text{
+    color:rgba(255,255,255,.6);
+}
+
+.portfolio-grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr .8fr;
+    grid-template-rows:280px 280px;
+    gap:18px;
+}
+
+.portfolio-item{
+    position:relative;
+    overflow:hidden;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+.portfolio-item:first-child{
+    grid-row:span 2;
+}
+
+.portfolio-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.7s;
+}
+
+.portfolio-item:hover img{
+    transform:scale(1.08);
+}
+
+.portfolio-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent 35%,rgba(0,25,20,.85));
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:28px;
+    opacity:0;
+    transition:.4s;
+}
+
+.portfolio-item:hover .portfolio-overlay{
+    opacity:1;
+}
+
+.portfolio-overlay h3{
+    font-family:"Playfair Display",serif;
+    font-size:25px;
+}
+
+.portfolio-overlay span{
+    font-size:11px;
+    opacity:.7;
+    margin-top:5px;
+}
+
+/* =========================================================
+   BEFORE AFTER
+========================================================= */
+
+.before-after{
+    background:var(--cream);
+}
+
+.ba-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.ba-card{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 15px 50px rgba(10,50,40,.06);
+}
+
+.ba-images{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    height:400px;
+}
+
+.ba-images img{
+    height:100%;
+    object-fit:cover;
+}
+
+.ba-label{
+    padding:25px;
+}
+
+.ba-label h3{
+    font-family:"Playfair Display",serif;
+    font-size:25px;
+    margin-bottom:7px;
+}
+
+.ba-label p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* =========================================================
+   PROCESS
+========================================================= */
+
+.process{
+    background:white;
+}
+
+.process-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.process-card{
+    padding:30px;
+    border-top:1px solid #dbe5e0;
+}
+
+.process-number{
+    font-family:"Playfair Display",serif;
+    color:#8eb6a7;
+    font-size:42px;
+}
+
+.process-card h3{
+    margin:15px 0 10px;
+}
+
+.process-card p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* =========================================================
+   TESTIMONIALS
+========================================================= */
+
+.testimonials{
+    background:var(--mint);
+}
+
+.testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.testimonial{
+    background:white;
+    padding:35px;
+    border-radius:25px;
+}
+
+.stars{
+    color:var(--gold);
+    letter-spacing:3px;
+    margin-bottom:20px;
+}
+
+.testimonial p{
+    line-height:1.9;
+    color:#62736d;
+    font-size:14px;
+}
+
+.testimonial-author{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:25px;
+}
+
+.author-avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.author-info strong{
+    display:block;
+    font-size:13px;
+}
+
+.author-info span{
+    font-size:11px;
+    color:var(--muted);
+}
+
+/* =========================================================
+   APPOINTMENT
+========================================================= */
+
+.appointment{
+    background:
+        linear-gradient(rgba(8,43,37,.88),rgba(8,43,37,.95)),
+        url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=85");
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+.appointment-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.appointment .section-title{
+    color:white;
+}
+
+.appointment .section-text{
+    color:rgba(255,255,255,.65);
+}
+
+.booking-form{
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(20px);
+    padding:35px;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:25px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.form-group{
+    margin-bottom:14px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.08);
+    color:white;
+    border-radius:12px;
+    padding:15px;
+    outline:none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder{
+    color:rgba(255,255,255,.6);
+}
+
+.form-group select option{
+    color:#123f35;
+}
+
+.form-group textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.booking-form .btn{
+    background:white;
+    color:var(--green);
+    border:0;
+    width:100%;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer{
+    background:#061f1b;
+    color:white;
+    padding:70px 0 25px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
+    gap:50px;
+    padding-bottom:60px;
+}
+
+.footer-logo{
+    font-family:"Playfair Display",serif;
+    font-size:28px;
+    letter-spacing:4px;
+}
+
+.footer p{
+    color:rgba(255,255,255,.55);
+    font-size:13px;
+    line-height:1.8;
+    margin-top:20px;
+    max-width:320px;
+}
+
+.footer h4{
+    margin-bottom:20px;
+    font-size:13px;
+}
+
+.footer-links{
+    display:grid;
+    gap:12px;
+}
+
+.footer-links a{
+    color:rgba(255,255,255,.55);
+    font-size:13px;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:white;
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.1);
+    padding-top:25px;
+    color:rgba(255,255,255,.4);
+    font-size:11px;
+    display:flex;
+    justify-content:space-between;
+}
+
+/* =========================================================
+   REVEAL
+========================================================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:1s ease;
+}
+
+.reveal.visible{
+    opacity:1;
+    transform:none;
+}
+
+/* =========================================================
+   RTL
+========================================================= */
+
+body.rtl{
+    direction:rtl;
+}
+
+body.rtl .nav,
+body.rtl .header,
+body.rtl .header-actions{
+    direction:rtl;
+}
+
+body.rtl .hero,
+body.rtl .section,
+body.rtl .footer{
+    text-align:right;
+}
+
+body.rtl .lang-menu{
+    right:auto;
+    left:0;
+}
+
+body.rtl .lang-menu button{
+    text-align:right;
+}
+
+body.rtl .hero-card{
+    left:auto;
+    right:0;
+}
+
+body.rtl .floating-seal{
+    left:auto;
+    right:-35px;
+}
+
+body.rtl .doctor-badge{
+    right:auto;
+    left:-25px;
+}
+
+body.rtl .eyebrow{
+    flex-direction:row-reverse;
+}
+
+body.rtl .footer-bottom{
+    direction:rtl;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1000px){
+
+    .nav{
+        display:none;
+    }
+
+    .mobile-menu{
+        display:block;
+    }
+
+    .hero-grid,
+    .intro-grid,
+    .doctor-grid,
+    .appointment-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        padding-top:140px;
+    }
+
+    .hero-visual{
+        height:600px;
+    }
+
+    .hero-image{
+        right:50%;
+        transform:translateX(50%) rotateY(-5deg);
+    }
+
+    .hero-orb{
+        right:10%;
+    }
+
+    .hero-ring{
+        right:5%;
+    }
+
+    .services-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .process-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .portfolio-grid{
+        grid-template-columns:1fr 1fr;
+        grid-template-rows:350px 250px 250px;
+    }
+
+    .portfolio-item:first-child{
+        grid-column:span 2;
+        grid-row:auto;
+    }
+
+    .testimonial-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .header{
+        height:65px;
+        padding:0 15px;
+    }
+
+    .logo-text{
+        font-size:18px;
+    }
+
+    .logo-mark{
+        width:34px;
+        height:34px;
+    }
+
+    .lang-btn{
+        padding:8px 12px;
+    }
+
+    .hero h1{
+        font-size:49px;
+    }
+
+    .hero-visual{
+        height:500px;
+    }
+
+    .hero-image{
+        width:310px;
+        height:420px;
+    }
+
+    .hero-orb{
+        width:150px;
+        height:150px;
+    }
+
+    .hero-card{
+        bottom:15px;
+        width:180px;
+    }
+
+    .trust-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .trust-item{
+        border:0;
+    }
+
+    .section{
+        padding:80px 0;
+    }
+
+    .services-grid,
+    .ba-grid,
+    .process-grid{
+        grid-template-columns:1fr;
+    }
+
+    .intro-images{
+        min-height:450px;
+    }
+
+    .intro-img-main{
+        height:420px;
+    }
+
+    .doctor-image{
+        height:500px;
+    }
+
+    .doctor-info h2{
+        font-size:43px;
+    }
+
+    .portfolio-grid{
+        display:grid;
+        grid-template-columns:1fr;
+        grid-template-rows:350px 250px 250px 250px;
+    }
+
+    .portfolio-item:first-child{
+        grid-column:auto;
+    }
+
+    .ba-images{
+        height:300px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-bottom{
+        flex-direction:column;
+        gap:10px;
+    }
+
+}
+
+/* =========================================================
+   MOBILE NAV
+========================================================= */
+
+.mobile-nav{
+    position:fixed;
+    inset:0;
+    background:rgba(6,31,27,.97);
+    z-index:2000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+
+.mobile-nav.active{
+    display:flex;
+}
+
+.mobile-nav-close{
+    position:absolute;
+    top:25px;
+    right:25px;
+    width:45px;
+    height:45px;
+    border:1px solid rgba(255,255,255,.2);
+    background:none;
+    color:white;
+    border-radius:50%;
+    font-size:20px;
+}
+
+.mobile-nav-links{
+    display:grid;
+    text-align:center;
+    gap:25px;
+}
+
+.mobile-nav-links a{
+    color:white;
+    font-family:"Playfair Display",serif;
+    font-size:30px;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translate(-50%,120px);
+    background:var(--green);
+    color:white;
+    padding:15px 25px;
+    border-radius:50px;
+    z-index:5000;
+    opacity:0;
+    transition:.4s;
+    font-size:13px;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PRELOADER -->
+
+<div class="preloader" id="preloader">
+    <div class="loader">
+        <div class="loader-logo">AURELIA</div>
+        <div class="loader-line"></div>
+    </div>
+</div>
+
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <a href="#home" class="logo">
+        <div class="logo-mark">✦</div>
+        <div class="logo-text">AURELIA</div>
+    </a>
+
+    <nav class="nav">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
+        <a href="#doctor" data-i18n="navDoctor">Doctor</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+
+        <div class="lang-switcher">
+
+            <button class="lang-btn" id="langBtn">
+                EN ▾
+            </button>
+
+            <div class="lang-menu" id="langMenu">
+
+                <button onclick="changeLanguage('en')">
+                    English
+                </button>
+
+                <button onclick="changeLanguage('fa')">
+                    فارسی
+                </button>
+
+                <button onclick="changeLanguage('ar')">
+                    العربية
+                </button>
+
+            </div>
+
+        </div>
+
+        <button class="mobile-menu" id="mobileMenu">
+            ☰
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- MOBILE NAV -->
+
+<div class="mobile-nav" id="mobileNav">
+
+    <button class="mobile-nav-close" id="mobileClose">
+        ×
+    </button>
+
+    <div class="mobile-nav-links">
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#doctor">Doctor</a>
+        <a href="#contact">Contact</a>
+
+    </div>
+
+</div>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+
+            <div class="eyebrow">
+                <span></span>
+                <label data-i18n="eyebrow">
+                    DERMATOLOGY & AESTHETICS
+                </label>
+            </div>
+
+            <h1 data-i18n="heroTitle">
+                Your skin.<br>
+                Your <em>signature.</em>
+            </h1>
+
+            <p class="hero-description" data-i18n="heroText">
+                A refined approach to dermatology and aesthetic medicine,
+                where advanced science meets timeless beauty.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#contact" class="btn btn-primary" data-i18n="bookNow">
+                    Book a Consultation →
+                </a>
+
+                <a href="#portfolio" class="btn btn-outline" data-i18n="explore">
+                    Explore Results
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual reveal">
+
+            <div class="hero-orb"></div>
+
+            <div class="hero-ring"></div>
+
+            <img
+                class="hero-image"
+                src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=90"
+                alt="Aesthetic skincare">
+
+            <div class="hero-card">
+
+                <div class="hero-card-number">
+                    15+
+                </div>
+
+                <small data-i18n="experience">
+                    Years of refined expertise
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRUST -->
+
+<section class="trust">
+
+    <div class="container trust-grid">
+
+        <div class="trust-item">
+            <strong>15+</strong>
+            <span data-i18n="trust1">Years Experience</span>
+        </div>
+
+        <div class="trust-item">
+            <strong>25K+</strong>
+            <span data-i18n="trust2">Consultations</span>
+        </div>
+
+        <div class="trust-item">
+            <strong>40+</strong>
+            <span data-i18n="trust3">Advanced Treatments</span>
+        </div>
+
+        <div class="trust-item">
+            <strong>98%</strong>
+            <span data-i18n="trust4">Patient Satisfaction</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section intro" id="about">
+
+    <div class="container intro-grid">
+
+        <div class="intro-images reveal">
+
+            <img
+                class="intro-img-main"
+                src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=85"
+                alt="Skincare treatment">
+
+            <img
+                class="intro-img-small"
+                src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=700&q=85"
+                alt="Luxury skincare">
+
+            <div class="floating-seal">
+                SCIENCE<br>
+                ×<br>
+                BEAUTY
+            </div>
+
+        </div>
+
+
+        <div class="section-head reveal">
+
+            <div class="section-label" data-i18n="aboutLabel">
+                THE AURELIA APPROACH
+            </div>
+
+            <h2 class="section-title" data-i18n="aboutTitle">
+                Beauty is personal.
+                Your treatment should be too.
+            </h2>
+
+            <p class="section-text" data-i18n="aboutText">
+                At AURELIA, every treatment begins with understanding you.
+                We combine advanced dermatological science with a refined
+                aesthetic philosophy to create results that feel natural,
+                balanced and uniquely yours.
+            </p>
+
+            <br>
+
+            <a href="#services" class="btn btn-primary" data-i18n="discover">
+                Discover Our Approach →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="section services" id="services">
+
+    <div class="container">
+
+        <div class="section-head center reveal">
+
+            <div class="section-label" data-i18n="servicesLabel">
+                OUR EXPERTISE
+            </div>
+
+            <h2 class="section-title" data-i18n="servicesTitle">
+                Advanced care.
+                Beautifully considered.
+            </h2>
+
+            <p class="section-text" data-i18n="servicesText">
+                A curated collection of dermatology and aesthetic treatments
+                designed around your skin's individual needs.
+            </p>
+
+        </div>
+
+
+        <div class="services-grid">
+
+            <div class="service-card reveal">
+
+                <span class="service-number">01</span>
+
+                <div class="service-icon">✦</div>
+
+                <h3 data-i18n="service1Title">
+                    Facial Aesthetics
+                </h3>
+
+                <p data-i18n="service1Text">
+                    Refined injectable treatments designed to restore balance,
+                    soften expression lines and enhance natural features.
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <span class="service-number">02</span>
+
+                <div class="service-icon">◌</div>
+
+                <h3 data-i18n="service2Title">
+                    Skin Rejuvenation
+                </h3>
+
+                <p data-i18n="service2Text">
+                    Advanced protocols for brighter, smoother and healthier-looking skin.
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <span class="service-number">03</span>
+
+                <div class="service-icon">◇</div>
+
+                <h3 data-i18n="service3Title">
+                    Laser Treatments
+                </h3>
+
+                <p data-i18n="service3Text">
+                    Precision technology to address pigmentation, texture,
+                    redness and unwanted hair.
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <span class="service-number">04</span>
+
+                <div class="service-icon">❋</div>
+
+                <h3 data-i18n="service4Title">
+                    Medical Dermatology
+                </h3>
+
+                <p data-i18n="service4Text">
+                    Comprehensive skin assessments and personalized medical care.
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <span class="service-number">05</span>
+
+                <div class="service-icon">♢</div>
+
+                <h3 data-i18n="service5Title">
+                    Hair & Scalp
+                </h3>
+
+                <p data-i18n="service5Text">
+                    Personalized solutions focused on scalp health and stronger-looking hair.
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <span class="service-number">06</span>
+
+                <div class="service-icon">✧</div>
+
+                <h3 data-i18n="service6Title">
+                    Signature Programs
+                </h3>
+
+                <p data-i18n="service6Text">
+                    Bespoke treatment journeys combining multiple technologies
+                    for a complete skin transformation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DOCTOR -->
+
+<section class="section doctor" id="doctor">
+
+    <div class="container doctor-grid">
+
+        <div class="doctor-image-wrap reveal">
+
+            <img
+                class="doctor-image"
+                src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=85"
+                alt="Doctor portrait">
+
+            <div class="doctor-badge">
+
+                <strong>Dr. Elena Aurelia</strong>
+
+                <span data-i18n="doctorRole">
+                    Dermatology & Aesthetic Medicine
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="doctor-info reveal">
+
+            <div class="section-label" data-i18n="doctorLabel">
+                MEET YOUR DOCTOR
+            </div>
+
+            <h2 data-i18n="doctorTitle">
+                Expertise with
+                an artistic eye.
+            </h2>
+
+            <p data-i18n="doctorText">
+                Dr. Elena Aurelia is a fictional showcase profile created
+                for this portfolio concept. Her philosophy represents the
+                modern approach of combining medical precision, subtle
+                enhancement and individualized care.
+            </p>
+
+
+            <div class="credentials">
+
+                <div class="credential">
+                    <div class="credential-icon">✓</div>
+                    <span data-i18n="credential1">
+                        Board-certified dermatology concept
+                    </span>
+                </div>
+
+                <div class="credential">
+                    <div class="credential-icon">✓</div>
+                    <span data-i18n="credential2">
+                        Advanced aesthetic medicine
+                    </span>
+                </div>
+
+                <div class="credential">
+                    <div class="credential-icon">✓</div>
+                    <span data-i18n="credential3">
+                        Natural-looking treatment philosophy
+                    </span>
+                </div>
+
+            </div>
+
+            <a href="#contact" class="btn btn-primary" data-i18n="meetDoctor">
+                Meet the Doctor →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PORTFOLIO -->
+
+<section class="section portfolio" id="portfolio">
+
+    <div class="container">
+
+        <div class="section-head reveal">
+
+            <div class="section-label" data-i18n="portfolioLabel">
+                SELECTED WORK
+            </div>
+
+            <h2 class="section-title" data-i18n="portfolioTitle">
+                The art of subtle transformation.
+            </h2>
+
+            <p class="section-text" data-i18n="portfolioText">
+                A visual showcase of our fictional portfolio concept,
+                created to demonstrate the clinic's premium aesthetic direction.
+            </p>
+
+        </div>
+
+
+        <div class="portfolio-grid">
+
+            <div class="portfolio-item reveal">
+
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=85">
+
+                <div class="portfolio-overlay">
+                    <h3>Skin Renewal</h3>
+                    <span>Signature Facial Protocol</span>
+                </div>
+
+            </div>
+
+
+            <div class="portfolio-item reveal">
+
+                <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=85">
+
+                <div class="portfolio-overlay">
+                    <h3>Radiance</h3>
+                    <span>Skin Rejuvenation</span>
+                </div>
+
+            </div>
+
+
+            <div class="portfolio-item reveal">
+
+                <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=85">
+
+                <div class="portfolio-overlay">
+                    <h3>Contour</h3>
+                    <span>Facial Aesthetics</span>
+                </div>
+
+            </div>
+
+
+            <div class="portfolio-item reveal">
+
+                <img src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=800&q=85">
+
+                <div class="portfolio-overlay">
+                    <h3>Pure Skin</h3>
+                    <span>Advanced Skincare</span>
+                </div>
+
+            </div>
+
+
+            <div class="portfolio-item reveal">
+
+                <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=85">
+
+                <div class="portfolio-overlay">
+                    <h3>Balance</h3>
+                    <span>Personalized Care</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BEFORE AFTER -->
+
+<section class="section before-after">
+
+    <div class="container">
+
+        <div class="section-head center reveal">
+
+            <div class="section-label" data-i18n="resultsLabel">
+                VISUAL RESULTS
+            </div>
+
+            <h2 class="section-title" data-i18n="resultsTitle">
+                Designed to look like you.
+                Only refreshed.
+            </h2>
+
+            <p class="section-text" data-i18n="resultsText">
+                Demonstration gallery for this portfolio website concept.
+            </p>
+
+        </div>
+
+
+        <div class="ba-grid">
+
+            <div class="ba-card reveal">
+
+                <div class="ba-images">
+
+                    <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=85">
+
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=85">
+
+                </div>
+
+                <div class="ba-label">
+                    <h3>Skin Renewal Program</h3>
+                    <p>Demonstration concept · Before / After</p>
+                </div>
+
+            </div>
+
+
+            <div class="ba-card reveal">
+
+                <div class="ba-images">
+
+                    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=85">
+
+                    <img src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=700&q=85">
+
+                </div>
+
+                <div class="ba-label">
+                    <h3>Radiance Treatment</h3>
+                    <p>Demonstration concept · Before / After</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROCESS -->
+
+<section class="section process">
+
+    <div class="container">
+
+        <div class="section-head center reveal">
+
+            <div class="section-label" data-i18n="processLabel">
+                YOUR JOURNEY
+            </div>
+
+            <h2 class="section-title" data-i18n="processTitle">
+                From consultation
+                to confidence.
+            </h2>
+
+        </div>
+
+
+        <div class="process-grid">
+
+            <div class="process-card reveal">
+                <div class="process-number">01</div>
+                <h3 data-i18n="process1Title">Discover</h3>
+                <p data-i18n="process1Text">
+                    We listen, assess and understand your goals.
+                </p>
+            </div>
+
+
+            <div class="process-card reveal">
+                <div class="process-number">02</div>
+                <h3 data-i18n="process2Title">Design</h3>
+                <p data-i18n="process2Text">
+                    A personalized treatment strategy is created.
+                </p>
+            </div>
+
+
+            <div class="process-card reveal">
+                <div class="process-number">03</div>
+                <h3 data-i18n="process3Title">Transform</h3>
+                <p data-i18n="process3Text">
+                    Advanced treatments are performed with precision.
+                </p>
+            </div>
+
+
+            <div class="process-card reveal">
+                <div class="process-number">04</div>
+                <h3 data-i18n="process4Title">Maintain</h3>
+                <p data-i18n="process4Text">
+                    We create a long-term plan for healthy-looking skin.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TESTIMONIALS -->
+
+<section class="section testimonials">
+
+    <div class="container">
+
+        <div class="section-head center reveal">
+
+            <div class="section-label">
+                PATIENT STORIES
+            </div>
+
+            <h2 class="section-title">
+                The AURELIA experience.
+            </h2>
+
+        </div>
+
+
+        <div class="testimonial-grid">
+
+            <div class="testimonial reveal">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    “The entire experience felt incredibly personal.
+                    The design of my treatment was subtle and exactly what I wanted.”
+                </p>
+
+                <div class="testimonial-author">
+
+                    <img class="author-avatar"
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80">
+
+                    <div class="author-info">
+                        <strong>Amelia R.</strong>
+                        <span>Signature Skin Program</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="testimonial reveal">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    “Beautiful clinic, exceptional attention to detail,
+                    and a treatment plan that felt completely tailored to me.”
+                </p>
+
+                <div class="testimonial-author">
+
+                    <img class="author-avatar"
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80">
+
+                    <div class="author-info">
+                        <strong>Sophia M.</strong>
+                        <span>Facial Aesthetics</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="testimonial reveal">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    “The philosophy here is refreshingly natural.
+                    I look rested, fresh and still completely like myself.”
+                </p>
+
+                <div class="testimonial-author">
+
+                    <img class="author-avatar"
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80">
+
+                    <div class="author-info">
+                        <strong>Olivia K.</strong>
+                        <span>Skin Rejuvenation</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- APPOINTMENT -->
+
+<section class="section appointment" id="contact">
+
+    <div class="container appointment-grid">
+
+        <div class="reveal">
+
+            <div class="section-label" data-i18n="contactLabel">
+                BEGIN YOUR JOURNEY
+            </div>
+
+            <h2 class="section-title" data-i18n="contactTitle">
+                Your most radiant
+                self starts here.
+            </h2>
+
+            <p class="section-text" data-i18n="contactText">
+                Book a private consultation and discover a treatment
+                plan designed entirely around you.
+            </p>
+
+        </div>
+
+
+        <form class="booking-form reveal" id="bookingForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="tel" placeholder="Phone Number">
+                </div>
+
+                <div class="form-group">
+
+                    <select>
+
+                        <option>Choose Treatment</option>
+                        <option>Facial Aesthetics</option>
+                        <option>Skin Rejuvenation</option>
+                        <option>Laser Treatments</option>
+                        <option>Medical Dermatology</option>
+                        <option>Hair & Scalp</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group full">
+
+                    <textarea placeholder="Tell us how we can help..."></textarea>
+
+                </div>
+
+            </div>
+
+            <button class="btn" type="submit" data-i18n="submit">
+                Request Consultation →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+
+                <div class="footer-logo">
+                    AURELIA
+                </div>
+
+                <p data-i18n="footerText">
+                    A fictional premium dermatology and aesthetics
+                    brand concept created as a web design portfolio project.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4 data-i18n="footerExplore">
+                    Explore
+                </h4>
+
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#doctor">Doctor</a>
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <h4 data-i18n="footerServices">
+                    Services
+                </h4>
+
+                <div class="footer-links">
+                    <a href="#services">Aesthetics</a>
+                    <a href="#services">Skin Rejuvenation</a>
+                    <a href="#services">Laser</a>
+                    <a href="#services">Dermatology</a>
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <h4 data-i18n="footerContact">
+                    Contact
+                </h4>
+
+                <div class="footer-links">
+                    <a href="#">+00 123 456 789</a>
+                    <a href="#">hello@aurelia-clinic.com</a>
+                    <a href="#">123 Wellness Avenue</a>
+                    <a href="#">Mon — Sat · 09:00 — 19:00</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 AURELIA. Portfolio Concept.
+            </span>
+
+            <span>
+                Designed with precision & beauty.
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+    Thank you. Your consultation request has been received.
+</div>
+
+
+<script>
+
+/* =========================================================
+   PRELOADER
+========================================================= */
+
+window.addEventListener("load",function(){
+
+    setTimeout(function(){
+
+        document
+        .getElementById("preloader")
+        .classList
+        .add("hide");
+
+    },700);
+
+});
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+const mobileMenu =
+document.getElementById("mobileMenu");
+
+const mobileNav =
+document.getElementById("mobileNav");
+
+const mobileClose =
+document.getElementById("mobileClose");
+
+mobileMenu.addEventListener("click",function(){
+
+    mobileNav.classList.add("active");
+
+});
+
+mobileClose.addEventListener("click",function(){
+
+    mobileNav.classList.remove("active");
+
+});
+
+document
+.querySelectorAll(".mobile-nav-links a")
+.forEach(function(link){
+
+    link.addEventListener("click",function(){
+
+        mobileNav.classList.remove("active");
+
+    });
+
+});
+
+
+/* =========================================================
+   LANGUAGE SWITCHER
+========================================================= */
+
+const langBtn =
+document.getElementById("langBtn");
+
+const langMenu =
+document.getElementById("langMenu");
+
+langBtn.addEventListener("click",function(e){
+
+    e.stopPropagation();
+
+    langMenu.classList.toggle("active");
+
+});
+
+document.addEventListener("click",function(){
+
+    langMenu.classList.remove("active");
+
+});
+
+
+const translations = {
+
+en:{
+
+navHome:"Home",
+navAbout:"About",
+navServices:"Services",
+navPortfolio:"Portfolio",
+navDoctor:"Doctor",
+navContact:"Contact",
+
+eyebrow:"DERMATOLOGY & AESTHETICS",
+
+heroTitle:'Your skin.<br>Your <em>signature.</em>',
+
+heroText:"A refined approach to dermatology and aesthetic medicine, where advanced science meets timeless beauty.",
+
+bookNow:"Book a Consultation →",
+
+explore:"Explore Results",
+
+experience:"Years of refined expertise",
+
+trust1:"Years Experience",
+trust2:"Consultations",
+trust3:"Advanced Treatments",
+trust4:"Patient Satisfaction",
+
+aboutLabel:"THE AURELIA APPROACH",
+
+aboutTitle:"Beauty is personal. Your treatment should be too.",
+
+aboutText:"At AURELIA, every treatment begins with understanding you. We combine advanced dermatological science with a refined aesthetic philosophy to create results that feel natural, balanced and uniquely yours.",
+
+discover:"Discover Our Approach →",
+
+servicesLabel:"OUR EXPERTISE",
+
+servicesTitle:"Advanced care. Beautifully considered.",
+
+servicesText:"A curated collection of dermatology and aesthetic treatments designed around your skin's individual needs.",
+
+service1Title:"Facial Aesthetics",
+service1Text:"Refined injectable treatments designed to restore balance, soften expression lines and enhance natural features.",
+
+service2Title:"Skin Rejuvenation",
+service2Text:"Advanced protocols for brighter, smoother and healthier-looking skin.",
+
+service3Title:"Laser Treatments",
+service3Text:"Precision technology to address pigmentation, texture, redness and unwanted hair.",
+
+service4Title:"Medical Dermatology",
+service4Text:"Comprehensive skin assessments and personalized medical care.",
+
+service5Title:"Hair & Scalp",
+service5Text:"Personalized solutions focused on scalp health and stronger-looking hair.",
+
+service6Title:"Signature Programs",
+service6Text:"Bespoke treatment journeys combining multiple technologies for a complete skin transformation.",
+
+doctorLabel:"MEET YOUR DOCTOR",
+
+doctorTitle:"Expertise with an artistic eye.",
+
+doctorText:"Dr. Elena Aurelia is a fictional showcase profile created for this portfolio concept. Her philosophy represents the modern approach of combining medical precision, subtle enhancement and individualized care.",
+
+doctorRole:"Dermatology & Aesthetic Medicine",
+
+credential1:"Board-certified dermatology concept",
+credential2:"Advanced aesthetic medicine",
+credential3:"Natural-looking treatment philosophy",
+
+meetDoctor:"Meet the Doctor →",
+
+portfolioLabel:"SELECTED WORK",
+
+portfolioTitle:"The art of subtle transformation.",
+
+portfolioText:"A visual showcase of our fictional portfolio concept, created to demonstrate the clinic's premium aesthetic direction.",
+
+resultsLabel:"VISUAL RESULTS",
+
+resultsTitle:"Designed to look like you. Only refreshed.",
+
+resultsText:"Demonstration gallery for this portfolio website concept.",
+
+processLabel:"YOUR JOURNEY",
+
+processTitle:"From consultation to confidence.",
+
+process1Title:"Discover",
+process1Text:"We listen, assess and understand your goals.",
+
+process2Title:"Design",
+process2Text:"A personalized treatment strategy is created.",
+
+process3Title:"Transform",
+process3Text:"Advanced treatments are performed with precision.",
+
+process4Title:"Maintain",
+process4Text:"We create a long-term plan for healthy-looking skin.",
+
+contactLabel:"BEGIN YOUR JOURNEY",
+
+contactTitle:"Your most radiant self starts here.",
+
+contactText:"Book a private consultation and discover a treatment plan designed entirely around you.",
+
+submit:"Request Consultation →",
+
+footerText:"A fictional premium dermatology and aesthetics brand concept created as a web design portfolio project.",
+
+footerExplore:"Explore",
+footerServices:"Services",
+footerContact:"Contact"
+
+},
+
+fa:{
+
+navHome:"خانه",
+navAbout:"درباره ما",
+navServices:"خدمات",
+navPortfolio:"نمونه‌کارها",
+navDoctor:"پزشک",
+navContact:"تماس",
+
+eyebrow:"پوست و زیبایی",
+
+heroTitle:"پوست شما.<br>امضای <em>زیبایی شما.</em>",
+
+heroText:"نگاهی مدرن به پزشکی پوست و زیبایی؛ جایی که علم پیشرفته با زیبایی ماندگار ترکیب می‌شود.",
+
+bookNow:"رزرو مشاوره ←",
+
+explore:"مشاهده نتایج",
+
+experience:"سال تجربه تخصصی",
+
+trust1:"سال تجربه",
+trust2:"مشاوره تخصصی",
+trust3:"درمان پیشرفته",
+trust4:"رضایت مراجعین",
+
+aboutLabel:"فلسفه AURELIA",
+
+aboutTitle:"زیبایی شخصی است؛ درمان شما هم باید شخصی باشد.",
+
+aboutText:"در AURELIA هر درمان با شناخت شما آغاز می‌شود. ما دانش پیشرفته پوست را با نگاه هنرمندانه به زیبایی ترکیب می‌کنیم تا نتیجه‌ای طبیعی، متعادل و منحصر به فرد ایجاد شود.",
+
+discover:"آشنایی با روش ما ←",
+
+servicesLabel:"تخصص ما",
+
+servicesTitle:"مراقبت پیشرفته؛ با ظرافت و دقت.",
+
+servicesText:"مجموعه‌ای منتخب از خدمات پوست و زیبایی که بر اساس نیازهای منحصر به فرد پوست شما طراحی شده‌اند.",
+
+service1Title:"زیبایی صورت",
+service1Text:"درمان‌های تزریقی ظریف برای ایجاد تعادل، کاهش خطوط و افزایش زیبایی طبیعی چهره.",
+
+service2Title:"جوانسازی پوست",
+service2Text:"پروتکل‌های پیشرفته برای داشتن پوستی شفاف‌تر، صاف‌تر و سالم‌تر.",
+
+service3Title:"لیزر",
+service3Text:"فناوری دقیق برای درمان لک، بافت پوست، قرمزی و موهای زائد.",
+
+service4Title:"درماتولوژی",
+service4Text:"ارزیابی جامع پوست و برنامه درمانی اختصاصی.",
+
+service5Title:"مو و پوست سر",
+service5Text:"راهکارهای شخصی‌سازی شده برای سلامت پوست سر و تقویت ظاهر مو.",
+
+service6Title:"برنامه‌های اختصاصی",
+service6Text:"ترکیبی اختصاصی از فناوری‌ها و درمان‌ها برای تحول کامل پوست.",
+
+doctorLabel:"آشنایی با پزشک",
+
+doctorTitle:"تخصص؛ همراه با نگاه هنرمندانه.",
+
+doctorText:"دکتر النا اورلیا یک پروفایل کاملاً فرضی برای این پروژه نمونه‌کار است. فلسفه او ترکیبی از دقت پزشکی، زیبایی طبیعی و درمان شخصی‌سازی شده را نمایش می‌دهد.",
+
+doctorRole:"متخصص پوست و پزشکی زیبایی",
+
+credential1:"پروفایل نمایشی متخصص پوست",
+credential2:"تخصص در پزشکی زیبایی",
+credential3:"فلسفه زیبایی طبیعی",
+
+meetDoctor:"آشنایی با پزشک ←",
+
+portfolioLabel:"نمونه‌کارهای منتخب",
+
+portfolioTitle:"هنر زیبایی طبیعی و ظریف.",
+
+portfolioText:"این تصاویر بخشی از نمونه‌کار نمایشی این پروژه هستند و برای نمایش فضای بصری وب‌سایت طراحی شده‌اند.",
+
+resultsLabel:"نتایج نمایشی",
+
+resultsTitle:"طوری طراحی شده که شبیه خودتان باشید؛ فقط شاداب‌تر.",
+
+resultsText:"گالری نمایشی برای پروژه نمونه‌کار طراحی سایت.",
+
+processLabel:"مسیر شما",
+
+processTitle:"از مشاوره تا اعتماد به نفس.",
+
+process1Title:"شناخت",
+process1Text:"به صحبت‌های شما گوش می‌دهیم و اهداف شما را بررسی می‌کنیم.",
+
+process2Title:"طراحی",
+process2Text:"یک استراتژی درمانی شخصی‌سازی شده ایجاد می‌شود.",
+
+process3Title:"تحول",
+process3Text:"درمان‌های پیشرفته با دقت و ظرافت انجام می‌شوند.",
+
+process4Title:"مراقبت",
+process4Text:"یک برنامه بلندمدت برای سلامت و زیبایی پوست شما ایجاد می‌کنیم.",
+
+contactLabel:"شروع مسیر شما",
+
+contactTitle:"درخشان‌ترین نسخه خودتان از همین‌جا شروع می‌شود.",
+
+contactText:"یک جلسه مشاوره خصوصی رزرو کنید و برنامه‌ای کاملاً متناسب با خودتان دریافت کنید.",
+
+submit:"درخواست مشاوره ←",
+
+footerText:"AURELIA یک برند کاملاً فرضی در حوزه پوست و زیبایی است که به عنوان پروژه نمونه‌کار طراحی وب ساخته شده است.",
+
+footerExplore:"دسترسی سریع",
+footerServices:"خدمات",
+footerContact:"تماس"
+
+},
+
+ar:{
+
+navHome:"الرئيسية",
+navAbout:"من نحن",
+navServices:"الخدمات",
+navPortfolio:"أعمالنا",
+navDoctor:"الطبيب",
+navContact:"اتصل بنا",
+
+eyebrow:"الأمراض الجلدية والتجميل",
+
+heroTitle:"بشرتك.<br>بصمتك <em>الخاصة.</em>",
+
+heroText:"نهج متطور في طب الجلد والتجميل، حيث يلتقي العلم الحديث مع الجمال الطبيعي.",
+
+bookNow:"احجز استشارتك ←",
+
+explore:"اكتشف النتائج",
+
+experience:"سنوات من الخبرة",
+
+trust1:"سنوات خبرة",
+trust2:"استشارة",
+trust3:"علاجات متقدمة",
+trust4:"رضا العملاء",
+
+aboutLabel:"فلسفة AURELIA",
+
+aboutTitle:"الجمال شخصي. لذلك يجب أن يكون علاجك شخصياً أيضاً.",
+
+aboutText:"في AURELIA يبدأ كل علاج بفهم احتياجاتك. نجمع بين علم الجلد المتقدم والفلسفة الجمالية الراقية للحصول على نتائج طبيعية ومتوازنة وفريدة.",
+
+discover:"اكتشف نهجنا ←",
+
+servicesLabel:"خبراتنا",
+
+servicesTitle:"رعاية متقدمة. بتفاصيل راقية.",
+
+servicesText:"مجموعة مختارة من علاجات الجلد والتجميل المصممة وفق احتياجات بشرتك.",
+
+service1Title:"تجميل الوجه",
+service1Text:"علاجات تجميلية دقيقة لاستعادة التوازن وتعزيز الملامح الطبيعية.",
+
+service2Title:"تجديد البشرة",
+service2Text:"بروتوكولات متقدمة للحصول على بشرة أكثر إشراقاً ونعومة.",
+
+service3Title:"علاجات الليزر",
+service3Text:"تقنيات دقيقة لمعالجة التصبغات والملمس والاحمرار والشعر غير المرغوب.",
+
+service4Title:"الأمراض الجلدية",
+service4Text:"تقييم شامل للبشرة ورعاية طبية شخصية.",
+
+service5Title:"الشعر وفروة الرأس",
+service5Text:"حلول مخصصة لصحة فروة الرأس ومظهر شعر أكثر قوة.",
+
+service6Title:"برامج مخصصة",
+service6Text:"برامج علاجية تجمع بين تقنيات متعددة لتحسين شامل للبشرة.",
+
+doctorLabel:"تعرف على طبيبك",
+
+doctorTitle:"خبرة طبية مع رؤية فنية.",
+
+doctorText:"الدكتورة إلينا أورليا هي شخصية خيالية تم إنشاؤها لهذا المشروع التجريبي. تمثل فلسفتها الجمع بين الدقة الطبية والجمال الطبيعي والرعاية الفردية.",
+
+doctorRole:"الأمراض الجلدية والطب التجميلي",
+
+credential1:"ملف تعريفي تجريبي لطبيب الجلد",
+credential2:"خبرة في الطب التجميلي",
+credential3:"فلسفة الجمال الطبيعي",
+
+meetDoctor:"تعرف على الطبيبة ←",
+
+portfolioLabel:"أعمال مختارة",
+
+portfolioTitle:"فن التحول الطبيعي والناعم.",
+
+portfolioText:"معرض بصري تجريبي تم إنشاؤه لعرض الهوية الجمالية الفاخرة للعيادة.",
+
+resultsLabel:"نتائج تجريبية",
+
+resultsTitle:"لتبدو مثل نفسك. ولكن أكثر إشراقاً.",
+
+resultsText:"معرض تجريبي لهذا المشروع.",
+
+processLabel:"رحلتك",
+
+processTitle:"من الاستشارة إلى الثقة.",
+
+process1Title:"اكتشف",
+process1Text:"نستمع إليك ونفهم أهدافك واحتياجاتك.",
+
+process2Title:"صمم",
+process2Text:"نضع خطة علاجية مخصصة لك.",
+
+process3Title:"تحول",
+process3Text:"يتم تنفيذ العلاجات المتقدمة بدقة.",
+
+process4Title:"حافظ",
+process4Text:"نضع خطة طويلة الأمد للحفاظ على صحة بشرتك.",
+
+contactLabel:"ابدأ رحلتك",
+
+contactTitle:"نسختك الأكثر إشراقاً تبدأ من هنا.",
+
+contactText:"احجز استشارة خاصة واكتشف خطة علاج مصممة بالكامل من أجلك.",
+
+submit:"طلب استشارة ←",
+
+footerText:"AURELIA هو مفهوم تجريبي لعلامة تجارية فاخرة في مجال الأمراض الجلدية والتجميل تم إنشاؤه كمشروع لتصميم المواقع.",
+
+footerExplore:"استكشف",
+footerServices:"الخدمات",
+footerContact:"اتصل بنا"
+
+}
+
+};
+
+
+/* =========================================================
+   LANGUAGE FUNCTION
+========================================================= */
+
+function changeLanguage(lang){
+
+    const data =
+    translations[lang];
+
+    document
+    .querySelectorAll("[data-i18n]")
+    .forEach(function(element){
+
+        const key =
+        element.getAttribute("data-i18n");
+
+        if(data[key]){
+            element.innerHTML =
+            data[key];
+        }
+
+    });
+
+
+    if(lang === "fa" || lang === "ar"){
+
+        document.body.classList.add("rtl");
+
+        document.documentElement.dir = "rtl";
+
+    }else{
+
+        document.body.classList.remove("rtl");
+
+        document.documentElement.dir = "ltr";
+
+    }
+
+
+    if(lang === "fa"){
+        langBtn.innerHTML = "FA ▾";
+    }
+
+    if(lang === "ar"){
+        langBtn.innerHTML = "AR ▾";
+    }
+
+    if(lang === "en"){
+        langBtn.innerHTML = "EN ▾";
+    }
+
+
+    localStorage.setItem(
+        "aureliaLanguage",
+        lang
+    );
+
+}
+
+
+/* =========================================================
+   LOAD SAVED LANGUAGE
+========================================================= */
+
+const savedLanguage =
+localStorage.getItem("aureliaLanguage");
+
+if(savedLanguage){
+
+    changeLanguage(savedLanguage);
+
+}
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+const observer =
+new IntersectionObserver(
+
+    function(entries){
+
+        entries.forEach(function(entry){
+
+            if(entry.isIntersecting){
+
+                entry.target
+                .classList
+                .add("visible");
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold:.12
+    }
+
+);
+
+
+document
+.querySelectorAll(".reveal")
+.forEach(function(element){
+
+    observer.observe(element);
+
+});
+
+
+/* =========================================================
+   BOOKING FORM
+========================================================= */
+
+const bookingForm =
+document.getElementById("bookingForm");
+
+const toast =
+document.getElementById("toast");
+
+bookingForm.addEventListener(
+"submit",
+function(e){
+
+    e.preventDefault();
+
+    toast.classList.add("show");
+
+    bookingForm.reset();
+
+    setTimeout(function(){
+
+        toast.classList.remove("show");
+
+    },4000);
+
+});
+
+
+/* =========================================================
+   PARALLAX HERO
+========================================================= */
+
+window.addEventListener(
+"mousemove",
+function(e){
+
+    const orb =
+    document.querySelector(".hero-orb");
+
+    const ring =
+    document.querySelector(".hero-ring");
+
+    if(!orb || !ring) return;
+
+    const x =
+    (window.innerWidth / 2 - e.clientX) / 60;
+
+    const y =
+    (window.innerHeight / 2 - e.clientY) / 60;
+
+    orb.style.transform =
+    `translate(${x}px,${y}px)`;
+
+    ring.style.transform =
+    `rotateX(65deg) rotateZ(20deg) translate(${x/2}px,${y/2}px)`;
+
+});
+
+
+/* =========================================================
+   HEADER SCROLL
+========================================================= */
+
+window.addEventListener(
+"scroll",
+function(){
+
+    const header =
+    document.querySelector(".header");
+
+    if(window.scrollY > 50){
+
+        header.style.boxShadow =
+        "0 15px 50px rgba(15,55,45,.14)";
+
+    }else{
+
+        header.style.boxShadow =
+        "0 12px 40px rgba(15,55,45,.08)";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
